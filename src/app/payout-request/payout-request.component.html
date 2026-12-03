@@ -1,0 +1,199 @@
+<div class="card">
+  <h1>Request a payout</h1>
+  <p class="subtitle">Withdraw your approved commission in three steps.</p>
+
+  <ol class="steps">
+    <li
+      *ngFor="let title of stepTitles; let i = index"
+      [class.active]="i === currentStep"
+      [class.done]="i < currentStep"
+    >
+      {{ title }}
+    </li>
+  </ol>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <section *ngIf="currentStep === 0" formGroupName="partner">
+      <h2>Partner details</h2>
+
+      <div class="field">
+        <label for="partnerId">Partner ID</label>
+        <input id="partnerId" formControlName="partnerId" />
+        <small
+          class="error"
+          *ngIf="
+            form.get('partner.partnerId')?.touched &&
+            form.get('partner.partnerId')?.hasError('required')
+          "
+          >Partner ID is required</small
+        >
+      </div>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" />
+        <small
+          class="error"
+          *ngIf="
+            form.get('partner.name')?.touched &&
+            form.get('partner.name')?.hasError('required')
+          "
+          >Name is required</small
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" />
+        <small
+          class="error"
+          *ngIf="
+            form.get('partner.email')?.touched &&
+            form.get('partner.email')?.hasError('required')
+          "
+          >Email is required</small
+        >
+        <small
+          class="error"
+          *ngIf="
+            form.get('partner.email')?.touched &&
+            form.get('partner.email')?.hasError('email')
+          "
+          >Enter a valid email</small
+        >
+      </div>
+    </section>
+
+    <section *ngIf="currentStep === 1" formGroupName="payout">
+      <h2>Payout details</h2>
+
+      <div class="field">
+        <label for="availableBalance">Available balance</label>
+        <input
+          id="availableBalance"
+          type="number"
+          formControlName="availableBalance"
+        />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" formControlName="amount" />
+          <small
+            class="error"
+            *ngIf="
+              form.get('payout.amount')?.touched &&
+              form.get('payout.amount')?.hasError('required')
+            "
+            >Amount is required</small
+          >
+          <small
+            class="error"
+            *ngIf="
+              form.get('payout.amount')?.touched &&
+              form.get('payout.amount')?.hasError('min')
+            "
+            >Amount must be at least 1</small
+          >
+          <small
+            class="error"
+            *ngIf="
+              form.get('payout.amount')?.touched &&
+              form.get('payout')?.hasError('exceedsBalance')
+            "
+            >You can withdraw at most
+            {{ form.get("payout")?.getError("exceedsBalance")?.balance }}</small
+          >
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency" formControlName="currency">
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">Payment method</span>
+        <div class="options">
+          <label class="option"
+            ><input type="radio" formControlName="method" value="bank" /> Bank
+            transfer</label
+          >
+          <label class="option"
+            ><input type="radio" formControlName="method" value="paypal" />
+            PayPal</label
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="iban">IBAN</label>
+        <input id="iban" formControlName="iban" />
+      </div>
+
+      <div class="field">
+        <label for="paypalEmail">PayPal email</label>
+        <input id="paypalEmail" type="email" formControlName="paypalEmail" />
+      </div>
+    </section>
+
+    <section *ngIf="currentStep === 2" formGroupName="confirm">
+      <h2>Review and submit</h2>
+
+      <div class="preview">
+        <div>
+          <h3>form.value (what gets sent)</h3>
+          <pre>{{ form.value | json }}</pre>
+        </div>
+        <div>
+          <h3>form.getRawValue() (everything)</h3>
+          <pre>{{ form.getRawValue() | json }}</pre>
+        </div>
+      </div>
+
+      <label class="checkbox"
+        ><input type="checkbox" formControlName="acceptTerms" /> I confirm these
+        details are correct</label
+      >
+      <small
+        class="error"
+        *ngIf="
+          form.get('confirm.acceptTerms')?.touched &&
+          form.get('confirm.acceptTerms')?.hasError('required')
+        "
+        >Please confirm before submitting</small
+      >
+    </section>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="secondary"
+        *ngIf="currentStep > 0"
+        (click)="back()"
+      >
+        Back
+      </button>
+      <button
+        type="button"
+        class="primary"
+        *ngIf="currentStep < stepNames.length - 1"
+        (click)="next()"
+      >
+        Next
+      </button>
+      <button
+        type="submit"
+        class="primary"
+        *ngIf="currentStep === stepNames.length - 1"
+      >
+        Submit payout request
+      </button>
+    </div>
+  </form>
+</div>

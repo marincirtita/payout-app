@@ -1,0 +1,181 @@
+:host {
+  display: block;
+  padding: 48px 16px;
+}
+
+.card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.subtitle {
+  margin: 0 0 24px;
+  color: #6b7280;
+  font-size: 14px;
+}
+h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+/* Step indicator */
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  flex: 1;
+  padding-top: 10px;
+  border-top: 4px solid #e5e7eb;
+  font-size: 13px;
+  color: #9ca3af;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step) ". ";
+}
+.steps li.done {
+  border-color: #14b8a6;
+  color: #0f766e;
+}
+.steps li.active {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+/* Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.field label,
+.field .label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+input:disabled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: #dc2626;
+}
+.error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* Payment method options */
+.options {
+  display: flex;
+  gap: 8px;
+}
+.option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.option:has(input:checked) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Review step */
+.preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.preview h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #374151;
+}
+pre {
+  margin: 0;
+  padding: 12px;
+  font-size: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: auto;
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  margin-top: 28px;
+}
+button {
+  font: inherit;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.primary {
+  margin-left: auto;
+  background: #2563eb;
+  color: #fff;
+}
+.primary:hover {
+  background: #1d4ed8;
+}
+.secondary {
+  background: #fff;
+  border-color: #d1d5db;
+  color: #374151;
+}
+.secondary:hover {
+  background: #f9fafb;
+}
