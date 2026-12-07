@@ -19,6 +19,9 @@
       <div class="field">
         <label for="partnerId">Partner ID</label>
         <input id="partnerId" formControlName="partnerId" />
+        <small class="hint" *ngIf="form.get('partner.partnerId')?.pending"
+          >Checking partner ID...</small
+        >
         <small
           class="error"
           *ngIf="
@@ -26,6 +29,11 @@
             form.get('partner.partnerId')?.hasError('required')
           "
           >Partner ID is required</small
+        >
+        <small
+          class="error"
+          *ngIf="form.get('partner.partnerId')?.hasError('partnerNotFound')"
+          >No partner found with this ID</small
         >
       </div>
 
@@ -105,6 +113,10 @@
             >You can withdraw at most
             {{ form.get("payout")?.getError("exceedsBalance")?.balance }}</small
           >
+          <small class="hint" *ngIf="fee$ | async as fee"
+            >Estimated processing fee: {{ fee | number: "1.2-2" }}
+            {{ form.get("payout.currency")?.value }}</small
+          >
         </div>
 
         <div class="field">
@@ -131,14 +143,46 @@
         </div>
       </div>
 
-      <div class="field">
+      <div class="field" *ngIf="form.get('payout.method')?.value === 'bank'">
         <label for="iban">IBAN</label>
         <input id="iban" formControlName="iban" />
+        <small
+          class="error"
+          *ngIf="
+            form.get('payout.iban')?.touched &&
+            form.get('payout.iban')?.hasError('required')
+          "
+          >IBAN is required for bank transfers</small
+        >
+        <small
+          class="error"
+          *ngIf="
+            form.get('payout.iban')?.touched &&
+            form.get('payout.iban')?.hasError('pattern')
+          "
+          >Enter a valid IBAN: capitals and digits, no spaces</small
+        >
       </div>
 
-      <div class="field">
+      <div class="field" *ngIf="form.get('payout.method')?.value === 'paypal'">
         <label for="paypalEmail">PayPal email</label>
         <input id="paypalEmail" type="email" formControlName="paypalEmail" />
+        <small
+          class="error"
+          *ngIf="
+            form.get('payout.paypalEmail')?.touched &&
+            form.get('payout.paypalEmail')?.hasError('required')
+          "
+          >PayPal email is required</small
+        >
+        <small
+          class="error"
+          *ngIf="
+            form.get('payout.paypalEmail')?.touched &&
+            form.get('payout.paypalEmail')?.hasError('email')
+          "
+          >Enter a valid email</small
+        >
       </div>
     </section>
 
