@@ -1,11 +1,24 @@
 import { Injectable } from '@angular/core';
-import { Observable, delay, of } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, map, of, throwError } from 'rxjs';
+import { Partner } from './models/payout.models';
 
 @Injectable({ providedIn: 'root' })
 export class PartnerService {
-  private knownIds = ['AWN-1042', 'AWN-2077', 'AWN-3001'];
+  private apiUrl = 'http://localhost:3000';
+
+  constructor(private http: HttpClient) {}
+
+  getPartner(id: string): Observable<Partner> {
+    return this.http.get<Partner>(`${this.apiUrl}/partners/${id}`);
+  }
 
   exists(id: string): Observable<boolean> {
-    return of(this.knownIds.includes(id)).pipe(delay(800));
+    return this.getPartner(id).pipe(
+      map(() => true),
+      catchError((err: HttpErrorResponse) =>
+        err.status === 404 ? of(false) : throwError(() => err),
+      ),
+    );
   }
 }

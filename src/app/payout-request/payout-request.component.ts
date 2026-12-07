@@ -17,6 +17,7 @@ import { amountWithinBalance } from './validators/amount-within-balance.validato
 import { partnerExists } from './validators/partner-exists.validator';
 import { PartnerService } from '../partner.service';
 import { PayoutService } from '../payout.service';
+import { PayoutRequest } from '../models/payout.models';
 
 @Component({
   selector: 'app-payout-request',
@@ -109,7 +110,7 @@ export class PayoutRequestComponent implements OnInit, OnDestroy {
         tap(() => (this.isSubmitting = true)),
         exhaustMap(() =>
           this.payoutService
-            .create(this.form.value)
+            .create(this.toPayoutRequest())
             .pipe(catchError(() => of(null))),
         ),
         takeUntil(this.destroy$),
@@ -148,5 +149,17 @@ export class PayoutRequestComponent implements OnInit, OnDestroy {
       return;
     }
     this.submit$.next();
+  }
+  private toPayoutRequest(): PayoutRequest {
+    const { partner, payout } = this.form.getRawValue();
+    return {
+      partnerId: partner.partnerId!,
+      amount: payout.amount!,
+      currency: payout.currency as 'EUR' | 'GBP' | 'USD',
+      method: payout.method as 'bank' | 'paypal',
+      ...(payout.method === 'bank'
+        ? { iban: payout.iban! }
+        : { paypalEmail: payout.paypalEmail! }),
+    };
   }
 }
