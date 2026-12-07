@@ -214,6 +214,9 @@
       >
     </section>
 
+    <p class="success" *ngIf="confirmation">{{ confirmation }}</p>
+    <p class="error" *ngIf="submitError">{{ submitError }}</p>
+
     <div class="actions">
       <button
         type="button"
@@ -235,8 +238,9 @@
         type="submit"
         class="primary"
         *ngIf="currentStep === stepNames.length - 1"
+        [disabled]="isSubmitting"
       >
-        Submit payout request
+        {{ isSubmitting ? "Submitting..." : "Submit payout request" }}
       </button>
     </div>
   </form>

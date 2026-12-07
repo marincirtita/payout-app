@@ -2,16 +2,21 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import {
   Subject,
+  catchError,
   debounceTime,
   distinctUntilChanged,
+  exhaustMap,
   filter,
   map,
+  of,
   startWith,
   takeUntil,
+  tap,
 } from 'rxjs';
 import { amountWithinBalance } from './validators/amount-within-balance.validator';
 import { partnerExists } from './validators/partner-exists.validator';
 import { PartnerService } from '../partner.service';
+import { PayoutService } from '../payout.service';
 
 @Component({
   selector: 'app-payout-request',
@@ -23,7 +28,12 @@ export class PayoutRequestComponent implements OnInit, OnDestroy {
   stepTitles = ['Partner', 'Payout', 'Review'];
   currentStep = 0;
 
+  isSubmitting = false;
+  confirmation: string | null = null;
+  submitError: string | null = null;
+
   private destroy$ = new Subject<void>();
+  private submit$ = new Subject<void>();
 
   form = this.fb.group({
     partner: this.fb.group({
@@ -73,6 +83,7 @@ export class PayoutRequestComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private partnerService: PartnerService,
+    private payoutService: PayoutService,
   ) {}
 
   ngOnInit(): void {
@@ -91,6 +102,26 @@ export class PayoutRequestComponent implements OnInit, OnDestroy {
           this.form.get('payout.iban')!.disable();
           this.form.get('payout.paypalEmail')!.enable();
         }
+      });
+
+    this.submit$
+      .pipe(
+        tap(() => (this.isSubmitting = true)),
+        exhaustMap(() =>
+          this.payoutService
+            .create(this.form.value)
+            .pipe(catchError(() => of(null))),
+        ),
+        takeUntil(this.destroy$),
+      )
+      .subscribe((result) => {
+        this.isSubmitting = false;
+        this.confirmation = result
+          ? `Payout request ${result.id} submitted.`
+          : null;
+        this.submitError = result
+          ? null
+          : 'Something went wrong. Please try again.';
       });
   }
 
@@ -112,10 +143,10 @@ export class PayoutRequestComponent implements OnInit, OnDestroy {
   }
 
   submit(): void {
-    if (this.form.invalid) {
+    if (!this.form.valid) {
       this.form.markAllAsTouched();
       return;
     }
-    console.log('Submitting', this.form.value);
+    this.submit$.next();
   }
 }

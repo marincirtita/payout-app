@@ -179,3 +179,11 @@ button {
 .secondary:hover {
   background: var(--surface-alt);
 }
+.success {
+  color: #0f766e;
+  font-size: 14px;
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
