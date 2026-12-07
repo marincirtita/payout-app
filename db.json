@@ -1,0 +1,23 @@
+{
+  "partners": [
+    {
+      "id": "AWN-1042",
+      "name": "Acme Partners",
+      "email": "finance@acme.example",
+      "approvedBalance": 500
+    },
+    {
+      "id": "AWN-2077",
+      "name": "Blue Fox Media",
+      "email": "pay@bluefox.example",
+      "approvedBalance": 1250
+    },
+    {
+      "id": "AWN-3001",
+      "name": "Coupon Corner",
+      "email": "accounts@couponcorner.example",
+      "approvedBalance": 80
+    }
+  ],
+  "payouts": []
+}

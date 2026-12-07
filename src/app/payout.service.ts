@@ -1,12 +1,25 @@
 import { Injectable } from '@angular/core';
-import { Observable, delay, of, tap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Payout, PayoutRequest } from './models/payout.models';
 
 @Injectable({ providedIn: 'root' })
 export class PayoutService {
-  create(payout: object): Observable<{ id: string }> {
-    return of({ id: 'PO-' + Math.floor(Math.random() * 10000) }).pipe(
-      delay(1500),
-      tap(() => console.log('FAKE SERVER: payout saved', payout)),
-    );
+  private apiUrl = 'http://localhost:3000';
+
+  constructor(private http: HttpClient) {}
+
+  create(request: PayoutRequest): Observable<Payout> {
+    return this.http.post<Payout>(`${this.apiUrl}/payouts`, {
+      ...request,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  history(partnerId: string): Observable<Payout[]> {
+    return this.http.get<Payout[]>(`${this.apiUrl}/payouts`, {
+      params: { partnerId },
+    });
   }
 }
