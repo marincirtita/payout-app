@@ -1,1 +1,12 @@
+<button
+  type="button"
+  class="theme-toggle"
+  (click)="toggleTheme()"
+  [attr.aria-label]="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+  [attr.aria-pressed]="theme === 'dark'"
+  [title]="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+>
+  <span aria-hidden="true">{{ theme === 'dark' ? '☀️' : '🌙' }}</span>
+</button>
+
 <router-outlet></router-outlet>
