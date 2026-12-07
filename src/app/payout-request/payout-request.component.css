@@ -7,9 +7,9 @@
   max-width: 560px;
   margin: 0 auto;
   padding: 32px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow);
 }
 
 h1 {
@@ -18,7 +18,7 @@ h1 {
 }
 .subtitle {
   margin: 0 0 24px;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 14px;
 }
 h2 {
@@ -38,21 +38,21 @@ h2 {
 .steps li {
   flex: 1;
   padding-top: 10px;
-  border-top: 4px solid #e5e7eb;
+  border-top: 4px solid var(--border-soft);
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--step-idle);
   counter-increment: step;
 }
 .steps li::before {
   content: counter(step) ". ";
 }
 .steps li.done {
-  border-color: #14b8a6;
-  color: #0f766e;
+  border-color: var(--done);
+  color: var(--done-text);
 }
 .steps li.active {
-  border-color: #2563eb;
-  color: #1d4ed8;
+  border-color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -79,27 +79,27 @@ input:not([type="radio"]):not([type="checkbox"]),
 select {
   font: inherit;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 }
 input:focus,
 select:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 input:disabled {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--surface-disabled);
+  color: var(--text-muted);
 }
 
 input.ng-invalid.ng-touched,
 select.ng-invalid.ng-touched {
-  border-color: #dc2626;
+  border-color: var(--danger);
 }
 .error {
-  color: #dc2626;
+  color: var(--danger);
   font-size: 13px;
 }
 
@@ -114,13 +114,13 @@ select.ng-invalid.ng-touched {
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
 }
 .option:has(input:checked) {
-  border-color: #2563eb;
-  background: #eff6ff;
+  border-color: var(--accent);
+  background: var(--accent-bg);
 }
 
 /* Review step */
@@ -133,14 +133,14 @@ select.ng-invalid.ng-touched {
 .preview h3 {
   margin: 0 0 6px;
   font-size: 13px;
-  color: #374151;
+  color: var(--text-soft);
 }
 pre {
   margin: 0;
   padding: 12px;
   font-size: 12px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
   overflow: auto;
 }
@@ -165,17 +165,17 @@ button {
 }
 .primary {
   margin-left: auto;
-  background: #2563eb;
+  background: var(--accent);
   color: #fff;
 }
 .primary:hover {
-  background: #1d4ed8;
+  background: var(--accent-hover);
 }
 .secondary {
-  background: #fff;
-  border-color: #d1d5db;
-  color: #374151;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-soft);
 }
 .secondary:hover {
-  background: #f9fafb;
+  background: var(--surface-alt);
 }

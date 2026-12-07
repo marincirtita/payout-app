@@ -1,14 +1,15 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { PayoutRequestComponent } from './payout-request.component';
 
-import { PayoutRequestComponent } from "./payout-request.component";
-
-describe("PayoutRequestComponent", () => {
+describe('PayoutRequestComponent', () => {
   let component: PayoutRequestComponent;
   let fixture: ComponentFixture<PayoutRequestComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PayoutRequestComponent],
+      imports: [ReactiveFormsModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PayoutRequestComponent);
@@ -16,12 +17,7 @@ describe("PayoutRequestComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
-
-  await TestBed.configureTestingModule({
-    declarations: [PayoutRequestComponent],
-    imports: [ReactiveFormsModule],
-  }).compileComponents();
 });
