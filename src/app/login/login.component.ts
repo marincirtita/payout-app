@@ -3,7 +3,11 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
-// @Component({...}) as generated
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css'],
+})
 export class LoginComponent {
   form = this.fb.nonNullable.group({
     username: ['', Validators.required],
