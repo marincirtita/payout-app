@@ -11,9 +11,10 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { LoginComponent } from './login/login.component';
 
 @NgModule({
-  declarations: [AppComponent, PayoutRequestComponent],
+  declarations: [AppComponent, PayoutRequestComponent, LoginComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

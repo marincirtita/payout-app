@@ -1,0 +1,7 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    Username
+    <input formControlName="username" />
+  </label>
+  <button type="submit" [disabled]="form.invalid">Log in</button>
+</form>
