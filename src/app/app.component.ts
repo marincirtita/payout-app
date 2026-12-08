@@ -7,7 +7,7 @@ const THEME_KEY = 'theme';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  styleUrls: ['./app.component.css'],
 })
 export class AppComponent implements OnInit {
   title = 'payout-app';
@@ -15,8 +15,16 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     const saved = localStorage.getItem(THEME_KEY);
-    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-    this.applyTheme(saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light');
+    const prefersDark = window.matchMedia?.(
+      '(prefers-color-scheme: dark)',
+    ).matches;
+    this.applyTheme(
+      saved === 'dark' || saved === 'light'
+        ? saved
+        : prefersDark
+          ? 'dark'
+          : 'light',
+    );
   }
 
   toggleTheme(): void {
