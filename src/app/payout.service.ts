@@ -22,4 +22,12 @@ export class PayoutService {
       params: { partnerId },
     });
   }
+  getAll(): Observable<Payout[]> {
+    return this.http.get<Payout[]>(`${this.apiUrl}/payouts`);
+  }
+  cancel(id: number): Observable<Payout> {
+    return this.http.patch<Payout>(`${this.apiUrl}/payouts/${id}`, {
+      status: 'cancelled',
+    });
+  }
 }

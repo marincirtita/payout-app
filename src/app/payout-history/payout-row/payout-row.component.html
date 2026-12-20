@@ -1,0 +1,9 @@
+<div class="row">
+  <span>#{{ payout.id }}</span>
+  <span>{{ payout.amount }} {{ payout.currency }}</span>
+  <span>{{ payout.method }}</span>
+  <span>{{ payout.status }}</span>
+  <button *ngIf="payout.status === 'pending'" (click)="requestCancel()">
+    Cancel
+  </button>
+</div>

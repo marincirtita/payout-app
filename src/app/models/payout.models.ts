@@ -16,6 +16,6 @@ export interface PayoutRequest {
 
 export interface Payout extends PayoutRequest {
   id: number;
-  status: 'pending' | 'approved' | 'paid';
+  status: 'pending' | 'approved' | 'paid' | 'cancelled';
   createdAt: string;
 }

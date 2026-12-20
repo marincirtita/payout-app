@@ -19,5 +19,46 @@
       "approvedBalance": 80
     }
   ],
-  "payouts": []
+  "payouts": [
+    {
+      "id": 1,
+      "partnerId": "AWN-1042",
+      "amount": 120,
+      "currency": "EUR",
+      "method": "bank",
+      "iban": "RO49AAAA1B31007593840000",
+      "status": "paid",
+      "createdAt": "2026-12-01T09:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "partnerId": "AWN-2077",
+      "amount": 450,
+      "currency": "GBP",
+      "method": "paypal",
+      "paypalEmail": "pay@bluefox.example",
+      "status": "approved",
+      "createdAt": "2026-12-08T14:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "partnerId": "AWN-1042",
+      "amount": 75,
+      "currency": "EUR",
+      "method": "paypal",
+      "paypalEmail": "finance@acme.example",
+      "status": "cancelled",
+      "createdAt": "2026-12-15T11:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "partnerId": "AWN-3001",
+      "amount": 60,
+      "currency": "USD",
+      "method": "bank",
+      "iban": "GB29NWBK60161331926819",
+      "status": "cancelled",
+      "createdAt": "2026-12-19T16:45:00.000Z"
+    }
+  ]
 }

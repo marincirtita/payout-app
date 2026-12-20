@@ -1,1 +1,18 @@
-<p>payout-history works!</p>
+<h2>Payout history</h2>
+
+<ng-container *ngIf="state$ | async as state">
+  <p *ngIf="state.loading">Loading payouts…</p>
+  <p *ngIf="state.error">Couldn't load payouts. Try again later.</p>
+  <p *ngIf="!state.loading && !state.error && state.payouts.length === 0">
+    No payouts yet.
+  </p>
+  <div *ngIf="state.payouts.length > 0">
+    <!-- 7 -->
+    <app-payout-row
+      *ngFor="let p of state.payouts; trackBy: trackById"
+      [payout]="p"
+      (cancelRequested)="onCancelRequested($event)"
+    >
+    </app-payout-row>
+  </div>
+</ng-container>
